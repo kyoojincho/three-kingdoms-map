@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼국지 시대 민족·인구 분포도</title>
+<meta name="description" content="225년 말, 위와 촉과 오가 맞서던 때 중국과 주변에 누가 얼마나 살았는지를 점으로 찍은 지도예요. 점 하나가 1,000명이에요.">
+<link rel="canonical" href="https://kyoojincho.github.io/three-kingdoms-map/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyoojincho.github.io/three-kingdoms-map/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="삼국지 시대 민족·인구 분포도">
+<meta property="og:description" content="225년 말, 위와 촉과 오가 맞서던 때 중국과 주변에 누가 얼마나 살았는지를 점으로 찍은 지도예요. 점 하나가 1,000명이에요.">
+<meta property="og:image" content="https://kyoojincho.github.io/three-kingdoms-map/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="민족마다 다른 색의 점으로 인구를 표시한 삼국 시대 중국 지도">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--off:rgba(236,233,226,.8);--bg:#f6f5f1;--ink:#1d1b18;--sub:#5d584f;--line:#dcd8cf;--acc:#b03045;--card:#ffffff;--sea:#a9c6d3;--chip:rgba(255,255,255,.94);--fort:#b23a2a;--serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Batang,serif}
+@media (prefers-color-scheme:dark){:root{--off:rgba(20,22,24,.8);--bg:#121416;--ink:#ecebe7;--sub:#a9a59d;--line:#2c2f33;--acc:#e8687a;--card:#1c1f22;--sea:#10212a;--chip:rgba(28,31,34,.94);--fort:#ff7a66}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+.app{display:flex;flex-direction:column}
+.side{display:contents}
+.top{order:1;padding:12px 16px 10px;display:grid;gap:6px}
+.mapwrap{order:2}
+.panel{order:3}
+@media (min-width:1000px){
+  .app{display:grid;grid-template-columns:minmax(0,1fr) 430px;height:100vh;height:100svh}
+  .side{display:block;order:3;height:100vh;height:100svh;overflow:auto;border-left:1px solid var(--line)}
+  .mapwrap{height:100vh!important;height:100svh!important;min-height:0!important;max-height:none!important}
+  .top{padding:22px 22px 6px}
+  .panel{padding:0 22px 48px!important}
+}
+.top h1{font:900 clamp(24px,6vw,36px)/1.15 var(--serif);margin:0;letter-spacing:-.01em}
+.lede{margin:0;color:var(--sub);font-size:15px;max-width:70ch;text-wrap:pretty}
+.lede b{color:var(--ink)}
+.panel{max-width:1100px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:8px}
+.panel h2{font:700 23px/1.25 var(--serif);margin:28px 0 6px}
+.panel p{margin:6px 0;max-width:70ch;text-wrap:pretty}
+.legend{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:28px}
+.legend button{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:3px 10px;width:100%;text-align:left;padding:9px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;min-height:44px}
+.legend button[aria-pressed=false],.kinds button[aria-pressed=false]{opacity:.45}
+.legend .nm{font-weight:650}
+.legend .v{font-variant-numeric:tabular-nums;font-weight:650}
+.legend .bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.legend .bar b{display:block;height:100%}
+.legend .est{grid-column:2/4;font-size:13px;line-height:1.45;color:var(--sub)}
+.kinds{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:28px}
+.kinds button{display:grid;grid-template-columns:24px 1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:left;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer}
+.kinds .nm{font-weight:700;font-size:17px}
+.kinds .v{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.kinds .ds{grid-column:2/4;font-size:14px;line-height:1.5;color:var(--sub)}
+.kinds svg,.places svg{flex:none;display:block}
+.sw{display:flex;flex-wrap:wrap;gap:8px 18px}
+.sw label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw input:checked+span{background:var(--acc)}
+.sw input:checked+span::after{left:19px}
+.lines{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--sub);margin-top:4px}
+.lines span{display:inline-flex;align-items:center;gap:8px}
+.steps{margin:6px 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;max-width:70ch}
+.steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
+@media (prefers-color-scheme:dark){.steps li::before{color:#1a1213}}
+.adjl p{margin:8px 0;padding-left:12px;border-left:3px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px;font-weight:650;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;margin:0 2px}
+details[open]>summary::before{transform:rotate(45deg)}
+.seg button:focus-visible,.chips button:focus-visible,.places button:focus-visible,.zoom button:focus-visible,.legend button:focus-visible,.kinds button:focus-visible,summary:focus-visible,.sw input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.mapwrap{position:relative;height:min(calc(100vh - 120px),max(460px,134vw));height:min(calc(100svh - 120px),max(460px,134vw));max-height:960px;min-height:430px;background:var(--sea);overflow:hidden;user-select:none;-webkit-user-select:none}
+#map{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.places{position:absolute;left:8px;top:8px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 68px)}
+.places button{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 11px 0 9px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:650;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
+.places button[aria-pressed=false],.chips button[aria-pressed=false]{color:var(--sub);text-decoration:line-through;background:var(--off)}
+.places button[aria-pressed=false] svg,.chips button[aria-pressed=false] i{opacity:.35}
+.chips{position:absolute;left:0;right:0;bottom:0;touch-action:pan-x;display:flex;gap:6px;overflow-x:auto;padding:10px 8px;scrollbar-width:none;background:linear-gradient(to top,rgba(0,0,0,.18),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chips #chipAll{text-decoration:none!important}
+.chips button i,.legend i{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.card{position:absolute;left:8px;bottom:66px;width:calc(100% - 16px);max-height:calc(100% - 126px);overflow:auto;background:var(--card);border-radius:14px;padding:12px 14px 14px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-size:14.5px;line-height:1.55;overscroll-behavior:contain}
+.card[hidden]{display:none}
+@media (min-width:700px){.card{top:56px;bottom:auto;width:370px;max-height:calc(100% - 124px)}}
+.card h3{margin:0 34px 2px 0;font:700 19px/1.3 var(--serif);display:flex;align-items:center;gap:7px}
+.card .tag{font-size:13px;color:var(--sub);margin:0 0 6px}
+.card #part{margin:6px 0 0}
+.card #part[hidden]{display:none}
+.card p{margin:6px 0 0}
+.card .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub)}
+.nums{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.nums .dim{color:var(--sub);font-size:13.5px}
+.card .big{font-weight:750;font-size:18px;margin:6px 0 0}
+.card .big small{font-weight:400;font-size:13px;color:var(--sub);margin-left:4px}
+.card .sec{font-weight:700;margin-top:12px}
+.card details{margin-top:6px}
+.card summary{min-height:40px;font-size:14px;color:var(--acc)}
+.mixr{display:flex;flex-wrap:wrap;gap:1px 13px;font-size:14.5px;margin-top:5px}
+.mixr span{display:inline-flex;align-items:center;gap:5px}
+.mixr b{font-variant-numeric:tabular-nums}
+.mixr i{width:9px;height:9px;border-radius:50%}
+.card details p{font-size:14px}
+.nums span:nth-child(even){text-align:right}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 4px}
+.mixl{display:grid;gap:1px;font-size:14.5px}
+.mixl b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.mixl em{font-style:normal;color:var(--sub);font-size:13.5px}
+.mixl span{display:flex;align-items:center;gap:7px}
+.mixl i{width:9px;height:9px;border-radius:50%}
+.hint{position:absolute;left:8px;top:56px;max-width:calc(100% - 70px);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.45;text-align:left;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hint[hidden]{display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--ink);background:var(--sea)}
+table{border-collapse:collapse;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="side">
+<header class="top">
+  <h1>삼국지 시대의 민족과 인구</h1>
+  <p class="lede" id="lede"><b>225년 말</b>, 제갈량이 남만(남중) 평정을 마친 때의 지도예요. 점 하나가 <b>1,000명</b>이에요.</p>
+</header>
+<main class="panel">
+  <section>
+    <h2>기호 읽는 법</h2>
+    <p>누르면 그 기호만 숨기거나 다시 보여 줘요. 지도 왼쪽 위 단추와 똑같이 움직여요.</p>
+    <div class="kinds" id="kinds"></div>
+    <p style="font-size:14.5px;color:var(--sub)">확대할수록 작은 군과 현, 거점까지 나와요. 군을 숨기면 현과 거점이 더 일찍 나와요.</p>
+  </section>
+
+  <section>
+    <h2>민족별 추정 인구</h2>
+    <p>지도에 찍힌 점을 민족별로 센 값과, 실제였을 만한 범위예요. 누르면 그 민족만 끄거나 켤 수 있어요. 지도 전체는 <b id="all"></b>이고, 그 가운데 <b id="tot2"></b>이 위, 촉, 오, 공손씨의 군현이 있는 땅 안에 살았어요.</p>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section>
+    <h2>그 밖에 켜고 끄기</h2>
+    <div class="sw" id="layers">
+      <label><input type="checkbox" id="L-dots" checked><span></span>인구 점</label>
+      <label><input type="checkbox" id="L-zones" checked><span></span>이민족이 많은 땅 색칠</label>
+      <label><input type="checkbox" id="L-borders" checked><span></span>경계선</label>
+      <label><input type="checkbox" id="L-terrain" checked><span></span>산맥·사막</label>
+      <label><input type="checkbox" id="L-labels" checked><span></span>이름 글자</label>
+    </div>
+    <p style="font-size:14.5px;color:var(--sub)">군현 안에서는 이민족 비율이 높은 군일수록 가장 많은 이민족의 색이 진하게 칠해져요.</p>
+    <div class="lines" aria-label="경계선 설명">
+      <span><svg width="34" height="8"><path d="M0 4h34" stroke="currentColor" stroke-width="3"/></svg>나라 사이의 국경</span>
+      <span><svg width="34" height="8"><path d="M0 4h34" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 3"/></svg>주 경계</span>
+      <span><svg width="34" height="8"><path d="M0 4h34" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg>군 경계 (확대하면 나와요)</span>
+      <span><svg width="34" height="8"><path d="M0 4h34" stroke="currentColor" stroke-width="2" stroke-dasharray="8 3 2 3"/></svg>군현의 바깥 끝</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>왜 225년 말인가</h2>
+    <p>제갈량은 225년 3월 성도를 떠나 고정, 주포, 옹개와 맹획의 세력을 꺾고, 가을에 전지에서 남중 평정을 마친 뒤 12월에 돌아왔어요. 이때 익주군이 건녕군이 되고 운남군과 흥고군이 새로 생겨 촉의 남중은 일곱 군이 되었어요.</p>
+    <p>그래서 나중에 생긴 군은 넣지 않았어요. 예를 들어 상용은 독립된 군이 아니라 신성군의 현이에요. 226년 이후의 전투지는 거점으로 표시하되 설명에 연도를 적었어요.</p>
+    <p><b>오의 수도만 예외예요.</b> 손권은 221년부터 229년까지 무창에 머물렀지만, 그 앞뒤로 오의 중심이었던 건업을 수도로 표시했어요.</p>
+  </section>
+
+  <section>
+    <h2>군과 현은 이렇게 골랐어요</h2>
+    <p><b>군 138곳은 전부</b> 넣었어요. 280년 무렵의 진서 지리지에 나오는 군 173곳과 현 1,230여 곳에서 출발해, 225년 뒤에 생긴 군은 원래 속했던 군으로 되돌렸어요.</p>
+    <p><b>현은 1,230여 곳 가운데 이야기에 자주 나오는 170곳</b>만 넣었어요. 인물의 고향, 전투나 사건이 있던 곳, 후한 때의 치소, 교통의 길목을 기준으로 골랐어요.</p>
+    <p><b>코에이 삼국지 게임의 도시 71곳</b>(3편부터 14편까지와 8 리메이크)은 모두 군이나 현으로 들어 있어요. 도시를 누르면 몇 편에 나왔는지 볼 수 있어요.</p>
+  </section>
+
+  <section>
+    <h2>225년 인구는 이렇게 계산했어요</h2>
+    <p>225년의 군별 인구 기록은 남아 있지 않아요. 대신 앞뒤로 군마다 숫자가 남은 두 때, 140년과 280년 무렵을 이용했어요.</p>
+    <ol class="steps">
+      <li><span><b>같은 땅의 앞뒤 숫자를 맞췄어요.</b> 현 1,230여 곳을 기준으로 두 호적의 인구를 똑같은 땅에 나눠 담았어요. 신야가 속한 남양군은 140년 <b data-c="nanyang.a"></b>, 280년 <b data-c="nanyang.b"></b>이에요. 촉의 옛 땅은 280년 숫자로 진서와 화양국지의 가운데 값을 썼어요.</span></li>
+      <li><span><b>두 숫자의 가운데에서 출발했어요.</b> 140년은 전란 전이라 너무 많고, 280년 호적은 세금을 낸 집만 세어 실제보다 적어요. 그래서 양쪽에서 같은 배수만큼 떨어진 값을 잡았어요(100만과 25만이면 50만). 남양군은 <b data-c="nanyang.g"></b>이에요.</span></li>
+      <li><span><b>전쟁과 이주 같은 사정이 기록된 <span id="nfix"></span>개 군은 고쳤어요.</b> 남양군은 조조, 장수, 유비, 관우가 거듭 싸운 땅이라 <b data-c="nanyang.res"></b>으로 낮췄어요. 현 하나에 평균 <b data-c="nanyang.pc"></b>꼴이에요. 얼마나 고칠지는 기록에 숫자로 남아 있지 않아서, 전투가 거듭된 정도와 옮겨 간 사람 수를 보고 판단해 정한 값이에요.</span></li>
+      <li><span><b>군이 다스리지 못한 이민족을 더했어요.</b> 산월, 무릉만, 저족, 남흉노처럼 군의 땅 안에 따로 살던 사람은 원정, 반란, 이주 기록에 나온 규모로 잡아 그 군에 넣었어요. 모두 합치면 <b id="apart"></b>이에요.</span></li>
+    </ol>
+    <p style="margin-top:16px"><b>카드와 표의 숫자는 모두 지도에 찍힌 점을 그대로 센 값이에요.</b> 점은 반드시 자기 군의 경계 안에만 찍었어요. 군을 누르면 그 군의 테두리에 색이 들어오고 안쪽 점이 크게 보여서, 점과 카드의 비율을 바로 견주어 볼 수 있어요.</p>
+    <div id="hist" style="margin-top:14px"></div>
+    <p>군이 다스린 주민은 모두 <b id="tot"></b>이고, 따로 살던 이민족까지 더하면 국경 안에 <b id="tot3"></b>이에요. 인구사 연구자 거젠슝은 인구가 가장 바닥이었던 220년을 2,224만~2,362만 명으로 봤어요. 이 지도에서 군이 다스린 주민만 견주면 그와 비슷하고, 따로 살던 이민족까지 더한 합계는 1~2할쯤 많아요.</p>
+    <p>나라가 실제로 세금을 걷던 호적은 훨씬 적었어요. 촉은 221년에 90만 명, 오는 242년에 240만 명, 위는 263년에 443만 명이었어요. 호족에게 몸을 의지한 사람, 병사와 둔전민의 가족, 산지의 이민족이 빠져 있기 때문이에요. 이 지도의 「군이 다스린 주민」에는 그렇게 장부에서 빠진 집도 들어 있어요.</p>
+    <details>
+      <summary>군별 인구 표 보기</summary>
+      <div class="scroll"><table id="ctab" style="min-width:760px"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>얼마나 믿을 만한가</h2>
+    <div class="adjl">
+      <p><b>꽤 믿을 만한 것:</b> 군의 이름과 치소, 나라 사이의 국경, 140년과 280년 호적의 숫자, 고구려와 부여, 삼한의 가구 수. 모두 당시 기록에 나와요.</p>
+      <p><b>반쯤 추정인 것:</b> 군이 다스린 주민의 수. 군 하나의 숫자는 3분의 1쯤 많거나 적을 수 있어요. 현마다의 인구는 기록이 없어서 농사지을 땅과 도시의 크기에 따라 나눠 찍었어요.</p>
+      <p><b>대부분 추정인 것:</b> 군 안의 민족 비율과 따로 살던 이민족의 수. 어느 군에 어떤 민족이 살았는지는 기록에 나오지만 몇 퍼센트였는지는 나오지 않아요. 그래서 민족별 인구에는 범위를 함께 적었고, 군마다 무엇을 근거로 잡았는지는 카드의 「숫자의 근거」에 적었어요.</p>
+      <p><b>기록 자체가 이상한 것:</b> 140년 패국과 진국은 100만 자리가 서로 엇갈려 적힌 것으로 보고 고쳤어요. 영창군의 190만 명은 지나치게 많아, 69년 애뢰 부족이 들어올 때의 55만 명을 바탕으로 85만 명으로 낮췄어요. 280년 초군의 1천 호는 너무 적어 높였어요.</p>
+      <p><b>지도의 정밀도:</b> 해안선과 강, 현의 위치는 손으로 옮긴 근사치라 10~30km쯤 어긋날 수 있어요. 군 경계는 기록에 없어서, 가까운 현끼리 이어 그었어요. 연구용으로 만든 정밀 지도 자료(CHGIS)는 다시 나눠 줄 수 없는 조건이라 쓰지 않았어요.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>출처</h2>
+    <p style="font-size:14.5px;color:var(--sub)">후한서 군국지(140년 호적)와 남흉노·서강·남만서남이·오환선비 열전 · 진서 지리지(280년 호적과 군현)와 북적전, 도황전 · 한서 지리지(서기 2년, 교지와 울림 보충) · 삼국지 무제기, 문제기, 선주전, 제갈량전, 오주전, 장기전, 곽회전, 장억전, 하제전, 제갈각전, 오환선비동이전과 배송지 주 · 화양국지 파지, 한중지, 촉지, 남중지(촉 옛 땅의 가구 수와 민족) · 수경주 · 양양기. 인구 총수: 거젠슝, 중국인구사. 140년 숫자 바로잡기: <a href="https://chinesereferenceshelf.brillonline.com/dictionary-han/prelims/sim-208573" style="color:var(--acc)">Rafe de Crespigny, Provinces and Commandery Units of Later Han</a>. 위의 군과 세운 해: <a href="https://zh.wikipedia.org/wiki/%E6%9B%B9%E9%AD%8F%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83" style="color:var(--acc)">위키백과 조위 행정구획</a>. 게임 도시 목록: <a href="https://namu.wiki/w/%EC%82%BC%EA%B5%AD%EC%A7%80%20%EC%8B%9C%EB%A6%AC%EC%A6%88/%EB%8F%84%EC%8B%9C" style="color:var(--acc)">나무위키 삼국지 시리즈/도시</a>, <a href="https://www.gamecity.ne.jp/manual/sangokushi8-re/wpk/eng/6100.html" style="color:var(--acc)">삼국지 8 리메이크 공식 설명서</a>.</p>
+  </section>
+</main>
+</div>
+<section class="mapwrap" id="wrap" aria-label="민족·인구 분포 지도">
+  <canvas id="map" role="img" aria-label="225년 말 중국과 주변의 민족별 인구 점묘 지도. 아래 범례와 표에서 같은 수치를 볼 수 있습니다."></canvas>
+  <div class="places" id="places" role="group" aria-label="수도, 군, 현, 거점을 켜고 끄기"></div>
+  <div class="zoom">
+    <button id="zin" aria-label="확대">+</button>
+    <button id="zout" aria-label="축소">−</button>
+    <button id="zfit" aria-label="처음 보기로" style="font-size:17px">⟲</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="민족별로 켜고 끄기"></div>
+  <button class="hint" id="hint" type="button">군의 땅을 누르면 그 안의 인구와 민족 비율이 나와요. 확대하면 현과 거점도 나와요.</button>
+  <div class="card" id="card" hidden role="dialog" aria-live="polite"><button class="x" id="cx" aria-label="닫기">×</button><div id="cbody"></div></div>
+  <div class="loading" id="loading">지도 데이터를 불러오는 중…</div>
+</section>
+</div>
+<script>
+// for browsers that cannot draw rounded rectangles
+CanvasRenderingContext2D.prototype.roundRect ??= function (x, y, w, h) { this.rect(x, y, w, h); };
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const cv = $('#map'), ctx = cv.getContext('2d'), wrap = $('#wrap');
+const SERIF = '"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Batang,serif';
+const SANS = 'system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif';
+const TH = {
+  light: {sea:'#a9c6d3', land:'#efece6', coast:'#7f9ca8', plateau:'#e5e2da', desert:'#e9e0c6', desertDot:'#c9b98c', mount:'#a3978a', mountFill:'#e0d9cb',
+    river:'#5b92bb', marsh:'#6f9ab3', prov:'#6b6257', com:'#6b6257', front:'#3a322a', tk:'#1d1b18', tkCase:'rgba(255,255,255,.85)',
+    sel:'#d1006c', ink:'#1d1b18', halo:'rgba(239,236,230,.94)', sub:'#5d584f', rlab:'#2b6896', mlab:'#6f6553', zoneA:.11, dotA:.88, cap:'#1d1b18', capIn:'#fff', war:'#b23a2a', provLab:'rgba(70,58,45,.5)'},
+  dark: {sea:'#10212a', land:'#23272b', coast:'#3f5c69', plateau:'#2a2d31', desert:'#2f2c25', desertDot:'#5f573f', mount:'#6f695f', mountFill:'#34322d',
+    river:'#4f86b0', marsh:'#4b7c96', prov:'#9a948a', com:'#9a948a', front:'#d9d4cb', tk:'#f0ede7', tkCase:'rgba(0,0,0,.6)',
+    sel:'#ff5fa8', ink:'#ecebe7', halo:'rgba(24,27,30,.93)', sub:'#a9a59d', rlab:'#7db6e3', mlab:'#b3aa98', zoneA:.13, dotA:.92, cap:'#f0ede7', capIn:'#23272b', war:'#ff7a66', provLab:'rgba(230,224,214,.45)'}
+};
+let T = TH.light;
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+
+let G = null, D = null;
+// P: which kinds of place are shown. cap capital, com commandery, cty county, fort stronghold, for foreign centre
+const S = {hidden: new Set(), P: {cap: true, com: true, cty: true, fort: true, for: true}, L: {dots: true, zones: true, borders: true, terrain: true, labels: true}};
+const V = {s: 1, x: 0, y: 0};
+let sel = -1;                      // commandery whose card is open: its border is drawn in colour
+let s0 = 1, CW = 0, CH = 0, DPR = 1, booted = false;
+let hits = [];
+const snap = document.createElement('canvas'), sctx = snap.getContext('2d');
+let snapV = null;
+const tw = new Map();
+const fmt = n => Math.round(n).toLocaleString('ko-KR');
+// written the Korean way: 1.28 million -> 128만, 59,300 -> 5만 9천
+const approx = n => { if (n >= 2e5) return `${Math.round(n / 1e4).toLocaleString('ko-KR')}만`; const k = Math.round(n / 1000); if (k < 10) return `${Math.max(k, 1)}천`; const m = Math.floor(k / 10), r = k % 10; return r ? `${m}만 ${r}천` : `${m}만`; };
+const man = n => `${Math.round(n / 1e4).toLocaleString('ko-KR')}만`;
+const z = () => V.s / s0;          // zoom relative to the whole map in this window
+const zl = () => V.s / .42;        // map scale in pixels: decides how much detail fits
+
+const SVG = {
+  cap: '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 .8l2.3 5.4 5.9.5-4.5 3.8 1.4 5.8L9 13.2l-5.1 3.1 1.4-5.8L.8 6.7l5.9-.5z" fill="currentColor"/></svg>',
+  com: '<svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" fill="currentColor"/></svg>',
+  cty: '<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  fort: '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1.2L12.8 7 7 12.8 1.2 7z" fill="var(--fort)"/></svg>',
+  for: '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1.6L12.4 7 7 12.4 1.6 7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+};
+const KIND = {
+  cap: ['수도', '황제나 왕의 도읍이에요. 낙양(위), 성도(촉), 건업(오)이에요. 숨기면 그 도시는 군으로 보여요.'],
+  com: ['군', '태수가 다스린 큰 행정 구역이에요. 네모는 군의 관청(치소)이 있던 곳에 찍었어요. 이름은 「남양군 · 완」처럼 군 이름을 먼저, 치소를 뒤에 흐리게 적었어요.'],
+  cty: ['현', '군 아래의 작은 행정 구역이에요. 이름이 항상 「현」으로 끝나요.'],
+  fort: ['거점', '군이나 현의 관청이 없던 관문, 요새, 나루, 전투지와 이름난 곳이에요. 이름도 붉은색으로 적었어요.'],
+  for: ['이민족·주변국 중심지', '고구려 국내성처럼 군현 바깥에 있던 나라나 부족의 중심이에요.']
+};
+
+function measure(font, t, ls = 0) { const k = font + '|' + ls + '|' + t; let w = tw.get(k); if (w === undefined) { ctx.font = font; ctx.letterSpacing = ls + 'px'; w = ctx.measureText(t).width; ctx.letterSpacing = '0px'; tw.set(k, w); } return w; }
+
+async function getJSON(url, part) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url);
+  const rd = r.body.getReader(); const chunks = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; progress[part] = got; showProgress(); }
+  const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+const progress = {a: 0, b: 0};
+function showProgress() { $('#loading').textContent = `지도 데이터를 불러오는 중… ${Math.round((progress.a + progress.b) / 1024)} KB`; }
+
+function bboxOf(a) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < a.length; i += 2) { if (a[i] < x0) x0 = a[i]; if (a[i] > x1) x1 = a[i]; if (a[i + 1] < y0) y0 = a[i + 1]; if (a[i + 1] > y1) y1 = a[i + 1]; } return [x0, y0, x1, y1]; }
+function visible(b, pad = 0) { return !(b[2] * V.s + V.x < -pad || b[0] * V.s + V.x > CW + pad || b[3] * V.s + V.y < -pad || b[1] * V.s + V.y > CH + pad); }
+function pth(a, close) { ctx.moveTo(a[0] * V.s + V.x, a[1] * V.s + V.y); for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i] * V.s + V.x, a[i + 1] * V.s + V.y); if (close) ctx.closePath(); }
+function inPoly(a, x, y) { let c = false; for (let i = 0, j = a.length - 2; i < a.length; j = i, i += 2) { const xi = a[i], yi = a[i + 1], xj = a[j], yj = a[j + 1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+let marshPat = null, marshFor = null;
+function marsh() { if (marshFor === T) return marshPat; const p = document.createElement('canvas'); p.width = 10; p.height = 6; const c = p.getContext('2d'); c.strokeStyle = T.marsh; c.lineWidth = 1; c.beginPath(); c.moveTo(1, 3); c.lineTo(6, 3); c.stroke(); marshPat = ctx.createPattern(p, 'repeat'); marshFor = T; return marshPat; }
+const gcol = i => G.groups[i][isDark() ? 'cd' : 'c'];
+
+// from which map scale each place appears: [rank 1, rank 2, rank 3]
+const NEED = {com: [1.35, 2.5, 3.9], cty: [2.7, 4.6, 7], fort: [2.3, 4, 6], for: [1.5, 2.3, 4.2]};
+const LSTYLE = {cap: {p: 26, w: 800, s: 15.5, ss: 12, off: 11, f: SERIF}, com: {p: 20, w: 700, s: 13.5, ss: 11.5, off: 8, f: SERIF}, cty: {p: 14, w: 500, s: 12, ss: 11, off: 8, f: SANS}, fort: {p: 15, w: 650, s: 12, ss: 11, off: 8, f: SANS}, for: {p: 15, w: 600, s: 12, ss: 11, off: 8, f: SANS}};
+
+let selOf = -1, selList = [];
+// the dots inside the outlined commandery, in mixed order so that no people always covers the others
+function selDots() {
+  if (selOf === sel) return selList;
+  selOf = sel; selList = []; const c = G.comm[sel], b = c.box;
+  for (let i = 0; i < D.x.length; i++) { const x = D.x[i], y = D.y[i]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && c.poly.reduce((v, r) => v !== inPoly(r, x, y), false)) selList.push(i); }
+  return selList.sort((a, b) => a * 7919 % 10007 - b * 7919 % 10007);
+}
+function render() {
+  if (!G) return;
+  T = isDark() ? TH.dark : TH.light;
+  const Z = z(), Q = zl();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = T.sea; ctx.fillRect(0, 0, CW, CH);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath(); for (const a of G.land) pth(a, true); ctx.fillStyle = T.land; ctx.fill();
+  if (S.L.terrain) {
+    ctx.beginPath(); for (const a of G.plateau) pth(a, true); ctx.fillStyle = T.plateau; ctx.fill();
+    ctx.beginPath(); for (const a of G.deserts) pth(a, true); ctx.fillStyle = T.desert; ctx.fill();
+  }
+  if (S.L.zones) {
+    const fade = Math.max(.35, Math.min(1, 1.25 - .12 * Z));
+    ctx.save(); ctx.beginPath(); for (const a of G.land) pth(a, true); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.rect(-10, -10, CW + 20, CH + 20); pth(G.realm, true); ctx.clip('evenodd');
+    ctx.globalAlpha = T.zoneA * fade;
+    for (const zn of G.zones) { if (S.hidden.has(zn.g) || !visible(zn.b)) continue; ctx.beginPath(); pth(zn.pts, true); ctx.fillStyle = gcol(zn.g); ctx.fill(); }
+    ctx.restore();
+    for (const c of G.comm) {
+      if (!visible(c.box)) continue;
+      const top = c.m.find(([g]) => g && !S.hidden.has(g)); if (!top) continue;
+      const share = top[1] * G.dot / c.p; if (share < .08) continue;
+      ctx.globalAlpha = (.03 + .2 * share) * fade; ctx.beginPath(); for (const r of c.poly) pth(r, true); ctx.fillStyle = gcol(top[0]); ctx.fill('evenodd');
+    }
+    ctx.globalAlpha = 1; ctx.restore();
+  }
+  ctx.beginPath(); for (const a of G.land) pth(a, true); ctx.strokeStyle = T.coast; ctx.lineWidth = 0.9; ctx.stroke();
+  ctx.beginPath(); for (const a of G.lakes) pth(a, true); ctx.fillStyle = T.sea; ctx.fill(); ctx.strokeStyle = T.coast; ctx.lineWidth = .7; ctx.stroke();
+  ctx.beginPath(); for (const a of G.marsh) pth(a, true); ctx.fillStyle = marsh(); ctx.fill();
+  if (S.L.terrain && Z > 1.3) {
+    ctx.fillStyle = T.desertDot;
+    for (const st of G.dStip) { const x = st[0] * V.s + V.x, y = st[1] * V.s + V.y; if (x < -2 || y < -2 || x > CW + 2 || y > CH + 2) continue; ctx.fillRect(x, y, 1.2, 1.2); }
+  }
+  // mountains
+  if (S.L.terrain) {
+    const stride = [1, 2, 4, 8, 16].find(k => 2.6 * k * V.s >= 8.5) || 16;
+    ctx.beginPath(); const tri = [];
+    for (const m of G.mountains) {
+      if (!visible(m.b, 20)) continue;
+      for (const g of m.g) {
+        if (g[3] % stride) continue; if (g[4] && stride > 2) continue;
+        const x = g[0] * V.s + V.x, y = g[1] * V.s + V.y; if (x < -10 || y < -10 || x > CW + 10 || y > CH + 10) continue;
+        tri.push(x, y, Math.max(3.2, Math.min(9, g[2] * V.s * 1.7)));
+      }
+    }
+    ctx.fillStyle = T.mountFill;
+    for (let i = 0; i < tri.length; i += 3) { const x = tri[i], y = tri[i + 1], h = tri[i + 2]; ctx.moveTo(x - h * .62, y + h * .45); ctx.lineTo(x, y - h * .55); ctx.lineTo(x + h * .62, y + h * .45); ctx.closePath(); }
+    ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i < tri.length; i += 3) { const x = tri[i], y = tri[i + 1], h = tri[i + 2]; ctx.moveTo(x - h * .62, y + h * .45); ctx.lineTo(x, y - h * .55); ctx.lineTo(x + h * .62, y + h * .45); }
+    ctx.strokeStyle = T.mount; ctx.lineWidth = .8; ctx.stroke();
+  }
+  // rivers (small ones only once there is room for them)
+  for (const w of [1, 0, 2, 3]) {
+    if ((w === 1 && Q < 1.7) || (w === 0 && Q < 2.6)) continue;
+    ctx.beginPath(); let any = false;
+    for (const r of G.rivers) { if (r.w !== w || !visible(r.b, 4)) continue; pth(r.pts, false); any = true; }
+    if (!any) continue;
+    ctx.strokeStyle = T.river; ctx.globalAlpha = w === 1 ? .6 : 1;
+    ctx.lineWidth = w === 3 ? 1.8 + .5 * Math.log2(Math.max(1, Z)) : w === 2 ? 1.25 + .3 * Math.log2(Math.max(1, Z)) : w === 0 ? 1.1 : .8;
+    ctx.setLineDash(w === 0 ? [5, 3] : []); ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]);
+  }
+  // dots
+  if (S.L.dots && D) {
+    const r = Math.max(.62, Math.min(2.3, .62 + .27 * Math.log2(Math.max(1, Z)) + .06 * Math.max(0, Z - 4)));
+    ctx.globalAlpha = Math.min(T.dotA, .62 + .09 * Math.log2(Math.max(1, Z)));
+    for (const part of D.by) for (let g = 0; g < G.groups.length; g++) {
+      if (S.hidden.has(g) || !part[g].length) continue;
+      const idx = part[g]; ctx.beginPath();
+      if (r * DPR < 1.7) { const d = r * 2; for (let k = 0; k < idx.length; k++) { const i = idx[k]; const x = D.x[i] * V.s + V.x, y = D.y[i] * V.s + V.y; if (x < -3 || y < -3 || x > CW + 3 || y > CH + 3) continue; ctx.rect(x - r, y - r, d, d); } }
+      else { for (let k = 0; k < idx.length; k++) { const i = idx[k]; const x = D.x[i] * V.s + V.x, y = D.y[i] * V.s + V.y; if (x < -3 || y < -3 || x > CW + 3 || y > CH + 3) continue; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); } }
+      ctx.fillStyle = gcol(g); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // borders: commandery (thin), province (dashed), state (thick), outer edge of the commanderies
+  if (S.L.borders) {
+    if (Q >= 2.5) { ctx.beginPath(); G.b1.forEach((l, i) => { if (visible(G.bb1[i])) pth(l, false); }); ctx.strokeStyle = T.com; ctx.globalAlpha = Math.min(.55, .28 + .05 * (Q - 2.5)); ctx.lineWidth = .8; ctx.stroke(); ctx.globalAlpha = 1; }
+    ctx.beginPath(); for (const l of G.b2) pth(l, false); ctx.strokeStyle = T.prov; ctx.globalAlpha = .85; ctx.lineWidth = Q < 2 ? .8 : 1.2; ctx.setLineDash([5, 3]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.beginPath(); pth(G.front, false); ctx.strokeStyle = T.front; ctx.lineWidth = 1.5; ctx.setLineDash([9, 3, 2, 3]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); for (const l of G.b3) pth(l, false); ctx.strokeStyle = T.tkCase; ctx.lineWidth = Q < 2 ? 4.4 : 5.6; ctx.stroke(); ctx.strokeStyle = T.tk; ctx.lineWidth = Q < 2 ? 2 : 2.7; ctx.stroke();
+  }
+  // the commandery whose card is open
+  if (sel >= 0) {
+    ctx.beginPath(); ctx.rect(-10, -10, CW + 20, CH + 20); for (const r of G.comm[sel].poly) pth(r, true); ctx.globalAlpha = .5; ctx.fillStyle = T.land; ctx.fill('evenodd'); ctx.globalAlpha = 1;
+    ctx.beginPath(); for (const r of G.comm[sel].poly) pth(r, true); ctx.strokeStyle = T.halo; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = T.sel; ctx.lineWidth = 3; ctx.stroke();
+    // its own dots once more, larger where there is room, so that they can be compared with the card
+    if (S.L.dots && D) {
+      const r = Math.max(1.1, Math.min(3.1, .4 * Math.sqrt(G.comm[sel].area * V.s * V.s / G.comm[sel].p * G.dot)));
+      for (const i of selDots()) if (!S.hidden.has(D.g[i])) { ctx.beginPath(); ctx.arc(D.x[i] * V.s + V.x, D.y[i] * V.s + V.y, r, 0, 6.2832); ctx.fillStyle = gcol(D.g[i]); ctx.fill(); }
+    }
+  }
+  // places
+  const labels = []; hits = [];
+  const ease = S.P.com ? 1 : .36;   // without commanderies there is room for the smaller places
+  const put = (k, o, x, y, t, sub, pr, col) => { const st = LSTYLE[k]; labels.push({p: pr, x: x + st.off, y, t, sub, font: `${st.w} ${st.s}px ${st.f}`, subFont: `500 ${st.ss}px ${SANS}`, col, hit: {k, o}, ix: x, iy: y, must: k === 'cap' || Q >= 9 || o === G.comm[sel]}); };
+  for (const c of G.comm) {
+    const cap = c.cap && S.P.cap; if (!cap && (!S.P.com || (Q < NEED.com[c.r - 1] * (c.key ? .7 : 1) && c !== G.comm[sel]))) continue;
+    const x = c.x * V.s + V.x, y = c.y * V.s + V.y; if (x < -20 || y < -20 || x > CW + 20 || y > CH + 20) continue;
+    if (cap) put('cap', c, x, y, c.seat, '· ' + c.cap, c === G.comm[sel] ? 40 : 27, T.ink);
+    else put('com', c, x, y, c.ko, Q >= 3.2 || (c.r === 1 && Q >= 1.35) || c.key === 2 ? '· ' + (c.seats || c.seat) : '', c === G.comm[sel] ? 40 : 22 - c.r * 1.5 + (c.key ? 4 : 0), T.ink);
+  }
+  for (const p of G.places) {
+    if (!S.P[p.k] || Q < NEED[p.k][p.r - 1] * (p.k === 'for' ? 1 : ease)) continue;
+    if (p.k === 'for' && S.hidden.has(p.g)) continue;
+    const x = p.x * V.s + V.x, y = p.y * V.s + V.y; if (x < -20 || y < -20 || x > CW + 20 || y > CH + 20) continue;
+    put(p.k, p, x, y, p.ko, '', LSTYLE[p.k].p + 1 - p.r * 1.5 + (p.gm ? 1.2 : 0), p.k === 'fort' ? T.war : T.ink);
+  }
+  if (S.L.labels) {
+    if (S.L.borders) for (const pl of G.prov) if (Q >= 1.9) labels.push({p: 12.5, x: pl.x * V.s + V.x, y: pl.y * V.s + V.y, t: pl.ko, sub: pl.sub ? `(${pl.sub})` : '', font: `700 ${Q < 2.6 ? 15 : 17}px ${SERIF}`, subFont: `500 12.5px ${SERIF}`, col: T.provLab, center: true, ls: 3});
+    if (S.L.borders) for (const t of G.states) labels.push({p: 30, x: t.x * V.s + V.x, y: t.y * V.s + V.y, seal: t, hit: {k: 'st', o: t}});
+    for (const e of G.elabels) {
+      if (S.hidden.has(e.g)) continue;
+      if ((e.s === 2 && Q < 2) || (e.s === 3 && Q < 3.8)) continue;
+      labels.push({p: e.s === 1 ? 24 : e.s === 2 ? 15.5 : 10, x: e.x * V.s + V.x, y: e.y * V.s + V.y, t: e.ko, font: `${e.s === 1 ? 800 : 700} ${e.s === 1 ? 14 : e.s === 2 ? 13 : 12}px ${SANS}`, col: T.ink, center: true, dot: gcol(e.g), hit: {k: 'eth', o: e}});
+    }
+    if (S.L.terrain) {
+      for (const m of G.mountains) if (m.lab && Q >= 4) labels.push({p: 8, x: m.lab[0] * V.s + V.x, y: m.lab[1] * V.s + V.y + 12, t: m.ko, font: `600 11.5px ${SERIF}`, col: T.mlab, center: true});
+      for (const d of G.desertLabels) if (Q >= 2.2) labels.push({p: 7, x: d.x * V.s + V.x, y: d.y * V.s + V.y, t: d.ko, font: `italic 500 12px ${SANS}`, col: T.mlab, center: true});
+    }
+    for (const r of G.rivers) if (r.lab && ((r.w === 3 && Q >= 1.9) || (r.w === 2 && Q >= 3.2) || (r.w <= 1 && Q >= 5.5))) labels.push({p: r.w === 3 ? 13 : 7, x: r.lab[0] * V.s + V.x, y: r.lab[1] * V.s + V.y, ang: r.lab[2], t: r.ko, font: `italic 600 ${r.w === 3 ? 12.5 : 11.5}px ${SERIF}`, col: T.rlab, center: true});
+    for (const l of G.lakeLabels) if (Q >= 3.6) labels.push({p: 6, x: l.x * V.s + V.x, y: l.y * V.s + V.y, t: l.ko, font: `italic 500 11px ${SERIF}`, col: T.rlab, center: true});
+  }
+  placeLabels(labels);
+  // scale bar
+  { const kmpp = G.kpu / V.s, nice = [10, 25, 50, 100, 200, 300, 500, 1000].find(v => v / kmpp >= 56) || 1000, px = nice / kmpp, x = 12, y = CH - 66;
+    ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x, y); ctx.lineTo(x + px, y); ctx.lineTo(x + px, y - 4);
+    ctx.strokeStyle = T.halo; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = T.ink; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.font = `600 11.5px ${SANS}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.lineWidth = 3; ctx.strokeStyle = T.halo; ctx.strokeText(nice + ' km', x + 3, y - 4); ctx.fillStyle = T.ink; ctx.fillText(nice + ' km', x + 3, y - 4); ctx.textBaseline = 'middle'; }
+  if (snap.width !== cv.width || snap.height !== cv.height) { snap.width = cv.width; snap.height = cv.height; }
+  sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, snap.width, snap.height); sctx.drawImage(cv, 0, 0); snapV = {...V};
+}
+
+function starPath(x, y, ro, ri) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? ri : ro; const px = x + rr * Math.cos(a), py = y + rr * Math.sin(a); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.closePath();
+}
+function drawIcon(k, x, y, o) {
+  if (k === 'cap') { starPath(x, y, 9, 3.9); ctx.lineJoin = 'round'; ctx.strokeStyle = T.halo; ctx.lineWidth = 3.6; ctx.stroke(); ctx.fillStyle = T.cap; ctx.fill(); }
+  else if (k === 'com') { const h = o.r === 3 ? 3.2 : 3.8; ctx.fillStyle = T.halo; ctx.fillRect(x - h - 1.5, y - h - 1.5, 2 * h + 3, 2 * h + 3); ctx.fillStyle = T.cap; ctx.fillRect(x - h, y - h, 2 * h, 2 * h); }
+  else if (k === 'cty') { ctx.beginPath(); ctx.arc(x, y, 4.6, 0, 6.2832); ctx.fillStyle = T.halo; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.2832); ctx.fillStyle = T.capIn; ctx.fill(); ctx.strokeStyle = T.cap; ctx.lineWidth = 1.5; ctx.stroke(); }
+  else {
+    const d = k === 'fort' ? 5 : 4.8; ctx.beginPath(); ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y); ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.strokeStyle = T.halo; ctx.lineWidth = 3.4; ctx.stroke();
+    if (k === 'fort') { ctx.fillStyle = T.war; ctx.fill(); } else { ctx.fillStyle = T.capIn; ctx.fill(); ctx.strokeStyle = T.cap; ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
+}
+
+function placeLabels(list) {
+  list.sort((a, b) => b.p - a.p);
+  const boxes = [];
+  // keep names away from the buttons on the map and from the scale bar
+  boxes.push({x: 8, y: CH - 84, w: 112, h: 22});
+  for (const id of ['#places', '.zoom', '#chips']) { const n = $(id); if (n) boxes.push({x: n.offsetLeft - 2, y: n.offsetTop - 2, w: n.offsetWidth + 4, h: n.offsetHeight + 4}); }
+  const clash = (b, me) => { if (b.x < 2 || b.y < 2 || b.x + b.w > CW - 2 || b.y + b.h > CH - 2) return true; for (const o of boxes) if (o.me !== (me || 0) && b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y) return true; return false; };
+  // symbols that are drawn in any case keep their spot free of other names
+  for (const L of list) if (L.must) boxes.push({x: L.ix - 5.5, y: L.iy - 5.5, w: 11, h: 11, me: L});
+  ctx.textBaseline = 'middle';
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
+  for (const L of list) {
+    if (L.seal) {
+      const t = L.seal, one = t.ko.length === 1, h = one ? 28 : 24; const f = `800 ${one ? 17 : 13}px ${SERIF}`, w = one ? 28 : measure(f, t.ko) + 14;
+      const at = [[0, 0], [0, -20], [22, 0], [-22, 0], [0, 20], [26, -26], [-26, -26], [26, 26], [-26, 26]].map(([a, c]) => ({x: L.x + a - w / 2, y: L.y + c - h / 2, w, h})), b = at.find(q => !clash(q));
+      if (!b) continue; boxes.push(b);
+      ctx.fillStyle = T.halo; rr(b.x - 2, b.y - 2, w + 4, h + 4, 7); ctx.fill(); ctx.fillStyle = t.c; rr(b.x, b.y, w, h, 5); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = f; ctx.textAlign = 'center'; ctx.fillText(t.ko, b.x + w / 2, b.y + h / 2 + 1); ctx.textAlign = 'left';
+      hits.push({...b, hit: L.hit}); continue;
+    }
+    const fs = parseFloat(L.font.match(/(\d+(\.\d+)?)px/)[1]);
+    const w1 = measure(L.font, L.t, L.ls || 0), w2 = L.sub ? measure(L.subFont, L.sub) + 4 : 0, dw = L.dot ? 11 : 0;
+    const W = dw + w1 + w2, H = fs + 4;
+    if (L.ang && Math.abs(L.ang) > 3) {
+      const b = {x: L.x - W / 2 - 2, y: L.y - W * Math.abs(Math.sin(L.ang * Math.PI / 180)) / 2 - H / 2, w: W * Math.abs(Math.cos(L.ang * Math.PI / 180)) + 4, h: W * Math.abs(Math.sin(L.ang * Math.PI / 180)) + H};
+      if (clash(b)) continue; boxes.push(b);
+      ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(L.ang * Math.PI / 180); ctx.font = L.font; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = T.halo; ctx.strokeText(L.t, 0, 0); ctx.fillStyle = L.col; ctx.fillText(L.t, 0, 0); ctx.restore();
+      continue;
+    }
+    // places: name to the right, left, above or below the symbol; peoples: nudge a little when something is in the way
+    const place = L.ix !== undefined, cx0 = L.x - W / 2, cy0 = L.y - H / 2;
+    const tries = place ? [[L.x, cy0], [2 * L.ix - L.x - W, cy0], [L.ix - W / 2, L.iy - 8 - H], [L.ix - W / 2, L.iy + 8]] : L.dot ? [[0, 0], [0, -13], [0, 13], [-20, 0], [20, 0], [0, -24], [0, 24], [-24, -14], [24, 14]].map(([a, c]) => [cx0 + a, cy0 + c]) : [[cx0, cy0]];
+    let b = null, x0 = 0, y0 = 0;
+    const ib = place && {x: L.ix - 5.5, y: L.iy - 5.5, w: 11, h: 11};
+    if (place && !L.must && clash(ib, L)) continue;
+    if (!place || S.L.labels) for (const [tx, ty] of tries) { const c = {x: tx - 2, y: ty, w: W + 4, h: H}; if (!clash(c, L)) { b = c; x0 = tx; y0 = ty; break; } }
+    if (place) {
+      if (!b && !L.must && S.L.labels) continue;
+      if (!L.must) boxes.push(ib); drawIcon(L.hit.k, L.ix, L.iy, L.hit.o);
+      hits.push({x: L.ix - 9, y: L.iy - 9, w: 18, h: 18, ic: true, cx: L.ix, cy: L.iy, hit: L.hit});
+    }
+    if (!b) continue;
+    boxes.push(b);
+    const cy = y0 + H / 2 + .5;
+    ctx.textAlign = 'left'; ctx.lineWidth = 3.2; ctx.strokeStyle = T.halo;
+    if (L.dot) { ctx.beginPath(); ctx.arc(x0 + 4.5, cy, 4.6, 0, 6.2832); ctx.fillStyle = T.halo; ctx.fill(); ctx.beginPath(); ctx.arc(x0 + 4.5, cy, 3.6, 0, 6.2832); ctx.fillStyle = L.dot; ctx.fill(); }
+    ctx.font = L.font; ctx.letterSpacing = (L.ls || 0) + 'px'; ctx.strokeText(L.t, x0 + dw, cy); ctx.fillStyle = L.col; ctx.fillText(L.t, x0 + dw, cy);
+    ctx.letterSpacing = '0px';
+    if (L.sub) { ctx.font = L.subFont; ctx.strokeText(L.sub, x0 + dw + w1 + 4, cy + .5); ctx.fillStyle = L.col === T.ink ? T.sub : L.col; ctx.fillText(L.sub, x0 + dw + w1 + 4, cy + .5); }
+    if (L.hit) hits.push({...b, hit: L.hit});
+  }
+}
+
+// ---------- view ----------
+function clampView() {
+  const minS = s0 * .85, maxS = Math.max(s0 * 16, 6.2);
+  V.s = Math.max(minS, Math.min(maxS, V.s));
+  const mw = G.W * V.s, mh = G.H * V.s, m = 60;
+  V.x = Math.min(CW - m, Math.max(m - mw, V.x)); V.y = Math.min(CH - m, Math.max(m - mh, V.y));
+}
+function fit() {
+  const c = G.core, pad = 8, bottom = 58, top = CW < 700 ? 40 : 8;
+  const s = Math.min((CW - 2 * pad - 20) / (c[2] - c[0]), (CH - top - bottom) / (c[3] - c[1]));
+  V.s = s; V.x = (CW - (c[0] + c[2]) * s) / 2; V.y = (CH - bottom + top - (c[1] + c[3]) * s) / 2;
+  clampView();
+}
+function zoomAt(px, py, k) { const ns = Math.max(s0 * .85, Math.min(Math.max(s0 * 16, 6.2), V.s * k)); k = ns / V.s; V.x = px - (px - V.x) * k; V.y = py - (py - V.y) * k; V.s = ns; }
+function resize() {
+  const r = wrap.getBoundingClientRect(); const ow = CW, oh = CH;
+  CW = r.width; CH = r.height; DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR);
+  if (!G) return;
+  s0 = Math.min(CW / G.W, CH / G.H);
+  if (!booted) { booted = true; if (!restoreView()) fit(); }
+  else if (ow && oh) { V.x += (CW - ow) / 2; V.y += (CH - oh) / 2; }
+  clampView(); render();
+}
+let raf = 0, idle = 0;
+// the last full picture, moved and scaled: used while the map is being dragged or is gliding to a commandery
+function paintSnap() {
+  if (!snapV) return render();
+  const k = V.s / snapV.s;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = T.sea; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(k, 0, 0, k, (V.x - snapV.x * k) * DPR, (V.y - snapV.y * k) * DPR); ctx.drawImage(snap, 0, 0); ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+function quick() {
+  cancelAnimationFrame(anim);
+  if (!raf) raf = requestAnimationFrame(() => { raf = 0; paintSnap(); });
+  clearTimeout(idle); idle = setTimeout(() => { cancelAnimationFrame(raf); raf = 0; render(); }, 140);
+}
+
+// ---------- gestures ----------
+const P = new Map(); let gc = null, gd = 0, tap = null, lastTap = 0;
+const cen = () => { let x = 0, y = 0; for (const p of P.values()) { x += p.x; y += p.y; } return {x: x / P.size, y: y / P.size}; };
+const spr = c => { let d = 0; for (const p of P.values()) d += Math.hypot(p.x - c.x, p.y - c.y); return d / P.size; };
+function regest() { if (P.size) { gc = cen(); gd = spr(gc); } }
+function pos(e) { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+const noHint = () => { $('#hint').hidden = true; };
+cv.addEventListener('pointerdown', e => { noHint(); cv.setPointerCapture(e.pointerId); P.set(e.pointerId, pos(e)); regest(); tap = P.size === 1 ? {...pos(e), t: performance.now(), moved: false} : null; cv.style.cursor = 'grabbing'; });
+cv.addEventListener('pointermove', e => {
+  if (!P.has(e.pointerId) || !G) return;
+  P.set(e.pointerId, pos(e)); const c = cen(), d = spr(c);
+  if (P.size > 1 && gd > 0) zoomAt(gc.x, gc.y, d / gd);
+  V.x += c.x - gc.x; V.y += c.y - gc.y; gc = c; gd = d;
+  if (tap && Math.hypot(c.x - tap.x, c.y - tap.y) > 7) tap.moved = true;
+  clampView(); quick();
+});
+function up(e) {
+  if (!P.has(e.pointerId)) return; P.delete(e.pointerId); regest(); cv.style.cursor = 'grab';
+  if (tap && !tap.moved && P.size === 0 && performance.now() - tap.t < 450) {
+    const now = performance.now();
+    if (now - lastTap < 300) { zoomAt(tap.x, tap.y, 2); clampView(); quick(); lastTap = 0; }
+    else { lastTap = now; const t = {...tap}; setTimeout(() => { if (lastTap && performance.now() - lastTap >= 290) onTap(t.x, t.y); }, 300); }
+  }
+  if (P.size === 0) tap = null;
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); noHint(); const p = pos(e); zoomAt(p.x, p.y, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); clampView(); quick(); }, {passive: false});
+$('#zin').onclick = () => { noHint(); zoomAt(CW / 2, CH / 2, 1.6); clampView(); render(); };
+$('#zout').onclick = () => { zoomAt(CW / 2, CH / 2, 1 / 1.6); clampView(); render(); };
+$('#zfit').onclick = () => { fit(); render(); };
+$('#hint').onclick = noHint;
+cv.tabIndex = 0;
+cv.addEventListener('keydown', e => {
+  const k = {ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40]}[e.key];
+  if (k) { V.x += k[0]; V.y += k[1]; } else if (e.key === '+' || e.key === '=') zoomAt(CW / 2, CH / 2, 1.4); else if (e.key === '-') zoomAt(CW / 2, CH / 2, 1 / 1.4); else return;
+  e.preventDefault(); clampView(); render();
+});
+
+// ---------- info card ----------
+function el(tag, txt, cls) { const n = document.createElement(tag); if (txt != null) n.textContent = txt; if (cls) n.className = cls; return n; }
+const card = $('#card'), cbody = $('#cbody');
+const pick = i => { if (sel !== i) { sel = i; render(); } };
+$('#cx').onclick = () => { card.hidden = true; pick(-1); };
+function show(kind, title, tag, ...parts) {
+  cbody.replaceChildren();
+  const h = el('h3'); if (SVG[kind]) { const i = el('span'); i.innerHTML = SVG[kind]; i.style.cssText = 'display:inline-flex;flex:none'; h.append(i); } h.append(el('span', title));
+  cbody.append(h); if (tag) cbody.append(el('p', tag, 'tag'));
+  for (const p of parts) if (p) cbody.append(typeof p === 'string' ? el('p', p) : p);
+  card.hidden = false; card.scrollTop = 0; noHint();
+}
+const PV = {}, STN = {wei: '위', shu: '촉', wu: '오', gs: '공손씨'};
+const where = c => `${STN[c.st]} ${PV[c.pv]}`;
+const sname = g => G.groups[g].ko.split(' ')[0];
+// percentages that always add up to 100
+function pcts(m) {
+  const t = m.reduce((a, x) => a + x[1], 0), f = m.map(x => Math.floor(x[1] / t * 100)), left = 100 - f.reduce((a, b) => a + b, 0);
+  m.map((x, i) => [x[1] / t * 100 - f[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => f[i]++);
+  return f.map((p, i) => p < 1 ? '1% 미만' : p + '%');
+}
+// the bar and the list are made from the same dots that are drawn on the map
+function mixNode(m) {
+  const f = document.createDocumentFragment(), bar = el('div', null, 'mix'), lg = el('div', null, 'mixr'), t = m.reduce((a, x) => a + x[1], 0), p = pcts(m);
+  m.forEach(([g, n], i) => {
+    const s = el('span'); s.style.cssText = `width:${n / t * 100}%;background:${gcol(g)}`; bar.append(s);
+    const l = el('span'), d = el('i'); d.style.background = gcol(g); l.append(d, sname(g), el('b', p[i])); lg.append(l);
+  });
+  f.append(bar, lg); return f;
+}
+function nums(rows) {
+  const n = el('div', null, 'nums');
+  for (const [a, b, cls] of rows) { const x = el('span', a), y = el('span', b); if (cls) { x.className = cls; y.className = cls; } n.append(x, y); }
+  return n;
+}
+const changed = c => c.why && Math.abs(c.res - c.g) > c.g * .06;
+const whyText = c => changed(c) ? `군이 다스린 주민은 앞뒤 두 호적의 가운데 값(약 ${approx(c.g)} 명)에서 출발했어요. ${c.why} 그래서 ${c.res > c.g ? '높였어요' : '낮췄어요'}.` : c.why ? c.why : '군이 다스린 주민은 앞뒤 두 호적의 가운데 값이에요.';
+const gmText = o => o.gm ? `코에이 삼국지 게임: ${o.gm}${o.gn ? ` (${/요$/.test(o.gn) ? o.gn : '게임 이름은 ' + o.gn})` : ''}.` : '';
+function big(text, small) { const p = el('p', text, 'big'); if (small) p.append(el('small', small)); return p; }
+function fold(title, ...parts) { const d = el('details'); d.open = CW >= 700; d.append(el('summary', title)); for (const p of parts) if (p) d.append(typeof p === 'string' ? el('p', p) : p); return d; }
+function commMore(c, ...lead) {
+  return fold('자세히 보기', ...lead,
+    nums([...c.m.map(([g, n]) => [sname(g), `약 ${approx(n * G.dot)} 명`])]),
+    nums([['군이 다스린 주민', `약 ${approx(c.res)} 명`], ['군 안에 따로 살던 이민족', c.p > c.res ? `약 ${approx(c.p - c.res)} 명` : '거의 없음'], ['견주어 보기: 140년 호적', `약 ${approx(c.a)} 명`, 'dim'], ['견주어 보기: 280년 무렵 호적', `약 ${approx(c.b)} 명`, 'dim']]),
+    el('p', '숫자의 근거', 'sec'), whyText(c), c.hy ? `280년 무렵 호적은 진서(${fmt(c.hy[0])}호)와 화양국지(${fmt(c.hy[1])}호)의 가운데 값을 썼어요.` : '', c.na,
+    ...c.off.map(([g, n, t]) => `따로 살던 ${sname(g)} 약 ${approx(n * G.dot)} 명: ${t}`), '군이 다스린 주민의 민족 비율은 기록에 숫자가 없어서, 그 땅에 어떤 민족이 살았다는 기록을 바탕으로 추정했어요.');
+}
+// says so when some of the counted dots are switched off
+function partNote() { const n = $('#part'); if (n) n.hidden = !(sel >= 0 && G.comm[sel].m.some(([g]) => S.hidden.has(g))); }
+// the topic particle after a name: 낙양은, 성도는
+const eun = w => w + ((w.charCodeAt(w.length - 1) - 44032) % 28 ? '은' : '는');
+function commCard(c, asCap) {
+  const dots = `테두리 안의 점 ${fmt(c.p / G.dot)}개`, part = el('p', '숨긴 민족이 있어서 지도에는 점이 일부만 보여요.', 'tag'); part.id = 'part';
+  if (asCap) show('cap', c.seat, `${c.cap} · ${PV[c.pv]} ${c.ko}의 치소`, big(`${c.ko} 약 ${approx(c.p)} 명`, dots), mixNode(c.m), part, commMore(c, c.capi, gmText({...c, gn: ''})));
+  else show('com', c.ko, `군 · ${where(c)} · 치소 ${c.seat}현 · 현 ${c.n}곳`, big(`225년 약 ${approx(c.p)} 명`, dots), mixNode(c.m), part, commMore(c, c.info, c.cap ? `치소 ${eun(c.seat)} ${c.cap}예요.` : '', gmText(c)));
+  sel = G.comm.indexOf(c); partNote(); focusOn(c);
+}
+// move the map so that the outlined commandery is not hidden behind its card and its dots can be compared with it
+let anim = 0;
+function focusOn(c) {
+  const h = card.offsetHeight, small = CW < 700, x0 = small ? 10 : 392, x1 = CW - 62, y0 = small ? 60 : 16, y1 = CH - 66 - (small ? h + 10 : 6);
+  const [a, b, d, e] = c.box, fitS = Math.min((x1 - x0) / (d - a), (y1 - y0) / (e - b)) * .92;
+  let s = V.s > fitS ? fitS : V.s < fitS * .6 ? Math.min(fitS * .74, V.s * 6) : V.s;
+  s = Math.max(s0 * .85, Math.min(Math.max(s0 * 16, 6.2), s));
+  let tx = V.x, ty = V.y;
+  if (s !== V.s) { tx = (x0 + x1) / 2 - (a + d) / 2 * s; ty = (y0 + y1) / 2 - (b + e) / 2 * s; }
+  else { tx += Math.max(0, x0 - (a * s + tx)) - Math.max(0, d * s + tx - x1); ty += Math.max(0, y0 - (b * s + ty)) - Math.max(0, e * s + ty - y1); }
+  const from = {...V}, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280;
+  cancelAnimationFrame(anim); clearTimeout(idle); cancelAnimationFrame(raf); raf = 0;
+  if (Math.abs(tx - from.x) + Math.abs(ty - from.y) < 1 && s === from.s) return render();
+  render();
+  const step = now => {
+    const k = ms ? Math.min(1, (now - t0) / ms) : 1, q = 1 - (1 - k) ** 3;
+    V.s = from.s * (s / from.s) ** q; const w = s === from.s ? q : (V.s - from.s) / (s - from.s); V.x = from.x + (tx - from.x) * w; V.y = from.y + (ty - from.y) * w;
+    if (k < 1) { paintSnap(); anim = requestAnimationFrame(step); } else render();
+  };
+  ms ? anim = requestAnimationFrame(step) : step(t0);
+}
+function onTap(x, y) {
+  let near = null, nd = 13;
+  for (const h of hits) if (h.ic) { const d = Math.hypot(h.cx - x, h.cy - y); if (d < nd) { nd = d; near = h; } }
+  const list = near ? [near] : [];
+  for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (x < h.x - 4 || x > h.x + h.w + 4 || y < h.y - 4 || y > h.y + h.h + 4) continue; list.push(h); }
+  for (const h of list) {
+    const o = h.hit.o, k = h.hit.k;
+    if (k === 'cap') return commCard(o, true);
+    if (k === 'com') return commCard(o);
+    pick(-1);
+    if (k === 'cty') { const c = G.comm[o.c]; return show('cty', o.ko, `현 · ${where(c)} ${c.ko}`, o.info, gmText(o), `현마다의 인구 기록은 없어요. ${c.ko}에서 군이 다스린 주민은 약 ${approx(c.res)} 명이고, 현 ${c.n}곳의 평균은 약 ${approx(c.res / c.n)} 명이에요.`); }
+    if (k === 'fort') return show('fort', o.ko, `거점 · ${o.kind}`, o.info);
+    if (k === 'for') return show('for', o.ko, '이민족·주변국 중심지', o.info);
+    if (k === 'eth') { const g = G.groups[o.g]; const own = g.ko.split(' ')[0] === o.ko; return show('', o.ko, own ? '' : g.ko, own ? g.desc : o.info, own ? o.info : g.desc, `${g.inn === g.n ? `지도에 모두 약 ${approx(g.n * G.dot)} 명을 찍었어요.` : g.inn ? `지도 전체에 약 ${approx(g.n * G.dot)} 명을 찍었어요. 그 가운데 약 ${approx(g.inn * G.dot)} 명은 군현이 있는 땅 안에 있어요.` : `지도에 모두 약 ${approx(g.n * G.dot)} 명을 찍었고, 모두 군현 바깥이에요.`} 실제였을 만한 범위는 ${man(g.lo)}~${man(g.hi)} 명이에요.`); }
+    if (k === 'st') return show('', o.ko === '공손씨' ? '공손씨 정권' : `${o.ko}나라`, `군 ${o.n}곳`, big(`225년 국경 안에 약 ${man(o.p)} 명`), mixNode(o.m), nums([['군이 다스린 주민', `약 ${man(o.res)} 명`], ['국경 안에 따로 살던 이민족', o.p > o.res ? `약 ${approx(o.p - o.res)} 명` : '거의 없음']]), o.info);
+  }
+  const mx = (x - V.x) / V.s, my = (y - V.y) / V.s;
+  const c = G.comm.find(q => mx >= q.box[0] && mx <= q.box[2] && my >= q.box[1] && my <= q.box[3] && q.poly.reduce((v, r) => v !== inPoly(r, mx, my), false));
+  if (c) return commCard(c);
+  pick(-1);
+  const zn = G.zones.find(q => !S.hidden.has(q.g) && inPoly(q.pts, mx, my));
+  if (zn) { const g = G.groups[zn.g]; return show('', g.ko, '군현 바깥의 거주 영역 (추정)', `이 영역에 약 ${approx(zn.pop)} 명으로 잡아 점을 찍었어요. ${zn.note}`, g.desc); }
+  card.hidden = true;
+}
+
+// ---------- UI ----------
+function toggleGroup(i) { if (S.hidden.has(i)) S.hidden.delete(i); else S.hidden.add(i); sync(); render(); }
+function toggleKind(k) {
+  S.P[k] = !S.P[k]; sync(); render();
+  // nothing of this kind fits at this scale yet: say so instead of looking broken
+  if (S.P[k] && !hits.some(h => h.ic && h.hit.k === k)) { const h = $('#hint'); h.textContent = `${KIND[k][0]}은 지도를 조금 더 확대하면 나와요.`; h.hidden = false; card.hidden = true; pick(-1); }
+}
+function sync() {
+  document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', !S.hidden.has(+b.dataset.g)));
+  document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', S.P[b.dataset.k]));
+  for (const k of Object.keys(S.L)) $('#L-' + k).checked = S.L[k];
+  partNote();
+}
+function icon(k) { const s = el('span'); s.innerHTML = SVG[k]; s.style.cssText = 'display:grid;place-items:center'; return s; }
+function buildUI() {
+  const cnt = {cap: G.comm.filter(c => c.cap).length, com: G.comm.length}; for (const k of ['cty', 'fort', 'for']) cnt[k] = G.places.filter(p => p.k === k).length;
+  const pl = $('#places'), kd = $('#kinds'); pl.replaceChildren(); kd.replaceChildren();
+  for (const k of ['cap', 'com', 'cty', 'fort', 'for']) {
+    if (k !== 'for') { const b = el('button'); b.dataset.k = k; b.append(icon(k), KIND[k][0]); b.setAttribute('aria-label', KIND[k][0] + ' 보이기'); b.onclick = () => toggleKind(k); pl.append(b); }
+    const r = el('button'); r.dataset.k = k; r.append(icon(k), el('span', KIND[k][0], 'nm'), el('span', `${cnt[k]}곳`, 'v'), el('span', KIND[k][1], 'ds')); r.onclick = () => toggleKind(k); kd.append(r);
+  }
+  const chips = $('#chips'); chips.replaceChildren();
+  const all = el('button', '모든 민족'); all.id = 'chipAll'; all.onclick = () => { S.hidden.clear(); sync(); render(); }; chips.append(all);
+  const lg = $('#legend'); lg.replaceChildren();
+  const mx = Math.max(...G.groups.map(g => g.n));
+  G.groups.forEach((g, i) => {
+    const col = gcol(i);
+    const b = el('button'); b.dataset.g = i; const dot = el('i'); dot.style.background = col; b.append(dot, g.ko.split(' ')[0]); b.onclick = () => toggleGroup(i); chips.append(b);
+    const r = el('button'); r.dataset.g = i; const d2 = el('i'); d2.style.background = col;
+    const bar = el('span', null, 'bar'); const bb = el('b'); bb.style.cssText = `width:${Math.max(.6, g.n / mx * 100)}%;background:${col}`; bar.append(bb);
+    r.append(d2, el('span', g.ko, 'nm'), el('span', `약 ${approx(g.n * G.dot)} 명`, 'v'), bar, el('span', `실제였을 만한 범위 ${man(g.lo)}~${man(g.hi)} 명. ${g.est}`, 'est')); r.onclick = () => toggleGroup(i); lg.append(r);
+  });
+  sync();
+  // totals and the worked example
+  const total = G.comm.reduce((a, c) => a + c.p, 0), res = G.comm.reduce((a, c) => a + c.res, 0); $('#tot').textContent = `약 ${man(res)} 명`; $('#tot3').textContent = `약 ${man(total)} 명`; $('#apart').textContent = `약 ${man(total - res)} 명`; $('#nfix').textContent = G.comm.filter(c => c.why).length; $('#all').textContent = `약 ${man(G.groups.reduce((a, g) => a + g.n, 0) * G.dot)} 명`; $('#tot2').textContent = `약 ${man(total)} 명`;
+  document.querySelectorAll('[data-c]').forEach(n => { const [id, k] = n.dataset.c.split('.'); const c = G.comm.find(x => x.id === id); n.textContent = `약 ${approx(k === 'pc' ? c.res / c.n : c[k])} 명`; });
+  const hist = $('#hist'); hist.replaceChildren();
+  const M = 49150220, row = (lab, n, col, ind) => { const d = el('div'); d.style.cssText = 'display:grid;grid-template-columns:136px 1fr 92px;gap:10px;align-items:center;padding:5px 0;max-width:70ch'; const l = el('span', lab), bw = el('span'); bw.style.cssText = 'height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:block'; const b = el('span'); b.style.cssText = `display:block;height:100%;width:${n / M * 100}%;background:${col}`; bw.append(b); const v = el('b', man(n) + ' 명'); v.style.cssText = `font-variant-numeric:tabular-nums;text-align:right;${ind ? 'font-weight:500;font-size:14px;color:var(--sub)' : ''}`; if (ind) l.style.cssText = 'padding-left:1.1em;font-size:14px;color:var(--sub)'; d.append(l, bw, v); hist.append(d); };
+  row('140년 후한 호적', M, 'var(--sub)'); row('225년 국경 안', total, 'var(--acc)');
+  for (const s of [...G.states].sort((a, b) => b.p - a.p)) row(s.ko, s.p, s.c, true);
+  row('280년 진나라 호적', 16163863, 'var(--sub)');
+  // commandery table
+  const tb = $('#ctab'); tb.replaceChildren();
+  const thead = el('tr'); ['군', '치소', '225년 합계', '다스린 주민', '따로 산 이민족', '민족 비율', '140년 호적', '280년 무렵'].forEach((t, j) => { const th = el('th', t); th.style.cssText = `text-align:${[0, 1, 5].includes(j) ? 'left' : 'right'};padding:6px 5px;border-bottom:2px solid var(--line);white-space:nowrap`; thead.append(th); }); tb.append(thead);
+  let last = '';
+  for (const c of G.comm) {
+    if (c.st + c.pv !== last) { last = c.st + c.pv; const pr = el('tr'), pd = el('td', where(c)); pd.colSpan = 8; pd.style.cssText = 'padding:12px 5px 4px;font-weight:700;border-bottom:1px solid var(--line)'; pr.append(pd); tb.append(pr); }
+    const p = pcts(c.m), tr = el('tr'), mix = c.m.map(([g], i) => `${sname(g)} ${p[i]}`).join(', ');
+    [c.ko, c.seat, approx(c.p), approx(c.res), c.p > c.res ? approx(c.p - c.res) : '0', mix, approx(c.a), approx(c.b)].forEach((t, j) => { const td = el('td', t); td.style.cssText = `padding:5px 5px;border-bottom:1px solid var(--line);${j === 5 ? 'min-width:170px;' : 'white-space:nowrap;'}${[0, 1, 5].includes(j) ? '' : 'text-align:right;font-variant-numeric:tabular-nums;'}${j === 2 ? 'font-weight:700;' : [1, 3, 4, 6, 7].includes(j) ? 'color:var(--sub);' : ''}`; tr.append(td); });
+    tb.append(tr);
+  }
+}
+for (const k of Object.keys(S.L)) { const inp = $('#L-' + k); inp.onchange = () => { S.L[k] = inp.checked; render(); }; }
+
+// ---------- state across reloads ----------
+let pendingView = null;
+function restoreView() { if (!pendingView) return false; V.s = s0 * pendingView.z; V.x = CW / 2 - pendingView.cx * V.s; V.y = CH / 2 - pendingView.cy * V.s; pendingView = null; return true; }
+function start(d) {
+  if (d && d.v225) { (d.hidden || []).forEach(i => S.hidden.add(i)); Object.assign(S.L, d.L || {}); Object.assign(S.P, d.P || {}); pendingView = d.v || null; }
+  load();
+}
+
+// ---------- load ----------
+async function load() {
+  try {
+    const [g, dots] = await Promise.all([getJSON('map.json?v=3e415bd9', 'a'), getJSON('dots.json?v=ee2b68b2', 'b')]);
+    G = g;
+    G.zones.forEach(zn => zn.b = bboxOf(zn.pts)); G.rivers.forEach(r => r.b = bboxOf(r.pts)); G.bb1 = G.b1.map(bboxOf); G.comm.forEach(c => { const b = c.poly.map(bboxOf); c.box = [Math.min(...b.map(q => q[0])), Math.min(...b.map(q => q[1])), Math.max(...b.map(q => q[2])), Math.max(...b.map(q => q[3]))]; c.area = c.poly.reduce((t, r) => { let a = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) a += r[j] * r[i + 1] - r[i] * r[j + 1]; return t + Math.abs(a) / 2; }, 0); });
+    G.prov.forEach(p => { PV[p.id] = p.ko + (p.sub === '서량' ? '(서량)' : ''); });
+    // shown already on the first view; 2: the seat is better known than the commandery, so it is named as well
+    const KEY = {henan: 1, shu: 2, wuchang: 1, weijun: 2, jingzhao: 2, danyang: 2, nanjun: 2, huainan: 2, xiangyang: 1, hanzhong: 1, jianning: 1, changsha: 1, liaodong: 1, jiaozhi: 1, yan: 1, wuwei: 1}; G.comm.forEach(c => { c.key = KEY[c.id] || 0; if (c.id === 'xuantu') c.seats = '고구려현'; });
+    G.dStip = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (const a of G.deserts) { const b = bboxOf(a); const n = Math.round((b[2] - b[0]) * (b[3] - b[1]) / 9); for (let i = 0; i < n; i++) { const x = b[0] + rnd() * (b[2] - b[0]), y = b[1] + rnd() * (b[3] - b[1]); if (inPoly(a, x, y)) G.dStip.push([x, y]); } }
+    const n = dots.length; D = {x: new Float32Array(n), y: new Float32Array(n), g: new Uint8Array(n), by: Array.from({length: 6}, () => G.groups.map(() => []))};
+    for (let i = 0; i < n; i++) { D.x[i] = dots[i][0] / 10; D.y[i] = dots[i][1] / 10; D.g[i] = dots[i][2]; }
+    // peoples are drawn in six mixed rounds, so that no people always covers the others where dots overlap
+    const seen = G.groups.map(() => 0); for (let i = 0; i < n; i++) { const g = D.g[i]; D.by[seen[g]++ % 6][g].push(i); }
+    $('#loading').remove();
+    buildUI(); booted = false; resize();
+    const text = [...new Set([...G.comm.map(c => c.ko + c.seat + c.cap), ...G.prov.map(p => p.ko + p.sub), ...G.rivers.map(r => r.ko), ...G.mountains.map(m => m.ko), ...G.lakeLabels.map(l => l.ko), '위촉오공손씨()·'].join(''))].join('');
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load(`700 14px "Noto Serif KR"`, text), document.fonts.load(`500 11px "Noto Serif KR"`, text), document.fonts.load(`800 18px "Noto Serif KR"`, text)]).then(() => { tw.clear(); render(); }).catch(() => {});
+  } catch (err) { console.error(err); const l = $('#loading'); if (l) l.textContent = '지도 데이터를 불러오지 못했어요. 새로고침해 주세요.'; }
+}
+new ResizeObserver(() => resize()).observe(wrap);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (G) { buildUI(); render(); } });
+new MutationObserver(() => { if (G) { buildUI(); render(); } }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+start({});
+}
+</script>
+</body>
+</html>
