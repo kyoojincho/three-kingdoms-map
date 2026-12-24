@@ -76,6 +76,15 @@ button{font:inherit;color:inherit}
 .steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;max-width:70ch}
 .steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
 @media (prefers-color-scheme:dark){.steps li::before{color:#1a1213}}
+.tl{list-style:none;margin:14px 0 4px;padding:0;max-width:70ch}
+.tl li{position:relative;padding:0 0 16px 20px;border-left:2px solid var(--line)}
+.tl li:last-child{padding-bottom:6px}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tl .yr{font-size:14px;line-height:1.5;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.tl h3{margin:0 0 3px;font-size:18px;line-height:1.4}
+.tl p{margin:0}
+.tl .on{margin-top:5px;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.tl .on i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 1px;vertical-align:1px}
 .adjl p{margin:8px 0;padding-left:12px;border-left:3px solid var(--line)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px;font-weight:650;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -139,19 +148,6 @@ table{border-collapse:collapse;font-size:14px}
 </header>
 <main class="panel">
   <section>
-    <h2>기호 읽는 법</h2>
-    <p>누르면 그 기호만 숨기거나 다시 보여 줘요. 지도 왼쪽 위 단추와 똑같이 움직여요.</p>
-    <div class="kinds" id="kinds"></div>
-    <p style="font-size:14.5px;color:var(--sub)">확대할수록 작은 군과 현, 거점까지 나와요. 군을 숨기면 현과 거점이 더 일찍 나와요.</p>
-  </section>
-
-  <section>
-    <h2>민족별 추정 인구</h2>
-    <p>지도에 찍힌 점을 민족별로 센 값과, 실제였을 만한 범위예요. 누르면 그 민족만 끄거나 켤 수 있어요. 지도 전체는 <b id="all"></b>이고, 그 가운데 <b id="tot2"></b>이 위, 촉, 오, 공손씨의 군현이 있는 땅 안에 살았어요.</p>
-    <div class="legend" id="legend"></div>
-  </section>
-
-  <section>
     <h2>그 밖에 켜고 끄기</h2>
     <div class="sw" id="layers">
       <label><input type="checkbox" id="L-dots" checked><span></span>인구 점</label>
@@ -170,10 +166,78 @@ table{border-collapse:collapse;font-size:14px}
   </section>
 
   <section>
-    <h2>왜 225년 말인가</h2>
-    <p>제갈량은 225년 3월 성도를 떠나 고정, 주포, 옹개와 맹획의 세력을 꺾고, 가을에 전지에서 남중 평정을 마친 뒤 12월에 돌아왔어요. 이때 익주군이 건녕군이 되고 운남군과 흥고군이 새로 생겨 촉의 남중은 일곱 군이 되었어요.</p>
-    <p>그래서 나중에 생긴 군은 넣지 않았어요. 예를 들어 상용은 독립된 군이 아니라 신성군의 현이에요. 226년 이후의 전투지는 거점으로 표시하되 설명에 연도를 적었어요.</p>
-    <p><b>오의 수도만 예외예요.</b> 손권은 221년부터 229년까지 무창에 머물렀지만, 그 앞뒤로 오의 중심이었던 건업을 수도로 표시했어요.</p>
+    <h2>기호 읽는 법</h2>
+    <p>누르면 그 기호만 숨기거나 다시 보여 줘요. 지도 왼쪽 위 단추와 똑같이 움직여요.</p>
+    <div class="kinds" id="kinds"></div>
+    <p style="font-size:14.5px;color:var(--sub)">확대할수록 작은 군과 현, 거점까지 나와요. 군을 숨기면 현과 거점이 더 일찍 나와요.</p>
+  </section>
+
+  <section>
+    <h2>민족별 추정 인구</h2>
+    <p>지도에 찍힌 점을 민족별로 센 값과, 실제였을 만한 범위예요. 누르면 그 민족만 끄거나 켤 수 있어요. 지도 전체는 <b id="all"></b>이고, 그 가운데 <b id="tot2"></b>이 위, 촉, 오, 공손씨의 군현이 있는 땅 안에 살았어요.</p>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section>
+    <h2>삼국 시대의 큰 인구 이동과 변화</h2>
+    <p>지도에서 어디는 점이 빽빽하고 어디는 텅 빈 데에는 이런 일들의 영향이 커요. 호적에 오른 사람은 140년 4,915만 명에서 280년 1,616만 명으로 줄었어요. 전쟁과 굶주림, 전염병으로 많은 사람이 죽었고, 살아남은 사람도 피난하거나 강제로 옮겨지면서 호적에서 많이 빠졌어요.</p>
+    <ol class="tl">
+      <li>
+        <div class="yr">190~195년</div>
+        <h3>낙양과 장안의 붕괴</h3>
+        <p>동탁이 낙양을 불태우고 주민을 장안으로 끌고 갔어요. 동탁이 죽은 뒤에는 이각과 곽사의 싸움으로 장안 일대도 비었고, 10만여 가구가 형주로 피난했어요.</p>
+        <p class="on"><b>지도에서는</b> 낙양이 있는 하남윤이 140년 <b data-n="henan.a"></b>에서 <b data-n="henan.p"></b>으로 줄어 있어요.</p>
+      </li>
+      <li>
+        <div class="yr">193~194년</div>
+        <h3>서주 대학살</h3>
+        <p>조조가 아버지의 원수를 갚겠다며 서주를 두 차례 공격해 주민을 죽였어요. 죽은 사람은 기록에 따라 수만 명에서 수십만 명까지 달라요. 훗날 오의 신하가 된 장소와 제갈근처럼 장강 남쪽으로 피난한 사람도 많았어요.</p>
+        <p class="on"><b>지도에서는</b> 서주의 여섯 군이 140년 <b data-n="xiapi+pengcheng+donghai+langya+dongguan+guangling.a"></b>에서 <b data-n="xiapi+pengcheng+donghai+langya+dongguan+guangling.p"></b>으로 줄어 있어요.</p>
+      </li>
+      <li>
+        <div class="yr">207년</div>
+        <h3>오환의 이주</h3>
+        <p>조조가 백랑산에서 오환을 크게 이긴 뒤 오환 1만여 가구를 장성 안쪽으로 옮겼어요. 이들은 위의 이름난 기병이 되었어요.</p>
+        <p class="on"><b>지도에서는</b> 북쪽 국경 가까이에 <i data-g="wh"></i>오환이 <b data-n="*.wh"></b> 남아 있어요.</p>
+      </li>
+      <li>
+        <div class="yr">213년 이후</div>
+        <h3>위와 오 사이의 빈 땅</h3>
+        <p>조조가 장강 가까이 사는 주민을 북쪽으로 옮기려 하자, 놀란 10만여 가구가 강을 건너 오로 달아났어요. 그 뒤로 두 나라 사이에는 사람이 살지 않는 땅이 수백 리씩 생겼어요.</p>
+        <p class="on"><b>지도에서는</b> 회남, 여강, 기춘, 광릉이 140년 <b data-n="huainan+lujiang_w+lujiang_s+qichun+guangling.a"></b>에서 <b data-n="huainan+lujiang_w+lujiang_s+qichun+guangling.p"></b>으로 줄어 있어요.</p>
+      </li>
+      <li>
+        <div class="yr">215~219년</div>
+        <h3>저족과 한중 주민의 이주</h3>
+        <p>조조가 한중을 차지한 뒤 주민 8만여 명이 낙양과 업으로 옮겨 갔어요. 219년에는 유비가 무도의 저족을 끌어들일까 걱정해 저족 5만여 가구를 부풍과 천수로 옮겼어요.</p>
+        <p class="on"><b>지도에서는</b> <i data-g="di"></i>저족이 본래 살던 무도와 음평에 <b data-n="wudu+yinping.di"></b>, 옮겨 간 부풍, 천수, 광위에 <b data-n="fufeng+tianshui+guangwei.di"></b> 있어요.</p>
+      </li>
+      <li>
+        <div class="yr">216년</div>
+        <h3>남흉노의 분산</h3>
+        <p>조조가 남흉노 약 3만 가구를 다섯 부로 나눠 분수 유역에 살게 했어요. 90년쯤 뒤 그 후손 유연이 세운 나라가 진나라를 무너뜨려요.</p>
+        <p class="on"><b>지도에서는</b> 태원, 서하, 신흥, 하동의 <i data-g="xn"></i>흉노 <b data-n="taiyuan+xihe+xinxing+hedong.xn"></b>이 이들이에요.</p>
+      </li>
+      <li>
+        <div class="yr">220년 무렵</div>
+        <h3>낙양 다시 채우기</h3>
+        <p>조비가 기주의 병사 가족 10만 가구를 낙양 쪽으로 옮기려다, 메뚜기 떼와 흉년을 이유로 신하들이 말려서 절반만 옮겼어요.</p>
+        <p class="on"><b>지도에서는</b> 하남윤이 <b data-n="henan.p"></b>이에요. 5만 가구면 25만 명쯤이니 그 절반에 가까운 규모예요.</p>
+      </li>
+      <li>
+        <div class="yr">225년</div>
+        <h3>남중 청강의 이주</h3>
+        <p>제갈량이 남중을 평정한 뒤, 강한 병사로 이름난 청강 1만여 가구를 촉으로 옮겨 다섯 부대를 만들었어요.</p>
+        <p class="on"><b>지도에서는</b> 성도가 있는 촉군의 <i data-g="nm"></i>남만 <b data-n="shu.nm"></b>이 이들이에요.</p>
+      </li>
+      <li>
+        <div class="yr">234~237년</div>
+        <h3>산월의 편입</h3>
+        <p>오의 제갈각이 단양의 산지를 막고 곡식을 거두지 못하게 해서 산월을 산 밖으로 나오게 했어요. 그중 4만 명은 병사가 되었어요.</p>
+        <p class="on"><b>지도에서는</b> 단양군의 <i data-g="sy"></i>산월 <b data-n="danyang.sy"></b>이 아직 산에 살던 때의 모습이에요.</p>
+      </li>
+    </ol>
+    <p style="font-size:14.5px;color:var(--sub)">옛 기록의 숫자는 부풀려진 경우가 많아서, 규모를 짐작하는 정도로 봐 주세요.</p>
   </section>
 
   <section>
@@ -215,7 +279,7 @@ table{border-collapse:collapse;font-size:14px}
 
   <section>
     <h2>출처</h2>
-    <p style="font-size:14.5px;color:var(--sub)">후한서 군국지(140년 호적)와 남흉노·서강·남만서남이·오환선비 열전 · 진서 지리지(280년 호적과 군현)와 북적전, 도황전 · 한서 지리지(서기 2년, 교지와 울림 보충) · 삼국지 무제기, 문제기, 선주전, 제갈량전, 오주전, 장기전, 곽회전, 장억전, 하제전, 제갈각전, 오환선비동이전과 배송지 주 · 화양국지 파지, 한중지, 촉지, 남중지(촉 옛 땅의 가구 수와 민족) · 수경주 · 양양기. 인구 총수: 거젠슝, 중국인구사. 140년 숫자 바로잡기: <a href="https://chinesereferenceshelf.brillonline.com/dictionary-han/prelims/sim-208573" style="color:var(--acc)">Rafe de Crespigny, Provinces and Commandery Units of Later Han</a>. 위의 군과 세운 해: <a href="https://zh.wikipedia.org/wiki/%E6%9B%B9%E9%AD%8F%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83" style="color:var(--acc)">위키백과 조위 행정구획</a>. 게임 도시 목록: <a href="https://namu.wiki/w/%EC%82%BC%EA%B5%AD%EC%A7%80%20%EC%8B%9C%EB%A6%AC%EC%A6%88/%EB%8F%84%EC%8B%9C" style="color:var(--acc)">나무위키 삼국지 시리즈/도시</a>, <a href="https://www.gamecity.ne.jp/manual/sangokushi8-re/wpk/eng/6100.html" style="color:var(--acc)">삼국지 8 리메이크 공식 설명서</a>.</p>
+    <p style="font-size:14.5px;color:var(--sub)">후한서 군국지(140년 호적)와 동탁, 도겸, 남흉노, 서강, 남만서남이, 오환선비 열전 · 진서 지리지(280년 호적과 군현)와 북적전, 도황전 · 한서 지리지(서기 2년, 교지와 울림 보충) · 삼국지 무제기, 문제기, 도겸전, 장기전, 위기전, 두습전, 신비전, 곽회전, 오환선비동이전, 선주전, 제갈량전, 장억전, 오주전, 손소전, 장소전, 제갈근전, 하제전, 제갈각전과 배송지 주 · 화양국지 파지, 한중지, 촉지, 남중지(촉 옛 땅의 가구 수와 민족) · 수경주 · 양양기. 인구 총수: 거젠슝, 중국인구사. 140년 숫자 바로잡기: <a href="https://chinesereferenceshelf.brillonline.com/dictionary-han/prelims/sim-208573" style="color:var(--acc)">Rafe de Crespigny, Provinces and Commandery Units of Later Han</a>. 위의 군과 세운 해: <a href="https://zh.wikipedia.org/wiki/%E6%9B%B9%E9%AD%8F%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83" style="color:var(--acc)">위키백과 조위 행정구획</a>. 게임 도시 목록: <a href="https://namu.wiki/w/%EC%82%BC%EA%B5%AD%EC%A7%80%20%EC%8B%9C%EB%A6%AC%EC%A6%88/%EB%8F%84%EC%8B%9C" style="color:var(--acc)">나무위키 삼국지 시리즈/도시</a>, <a href="https://www.gamecity.ne.jp/manual/sangokushi8-re/wpk/eng/6100.html" style="color:var(--acc)">삼국지 8 리메이크 공식 설명서</a>.</p>
   </section>
 </main>
 </div>
@@ -736,6 +800,9 @@ function buildUI() {
   sync();
   // totals and the worked example
   const total = G.comm.reduce((a, c) => a + c.p, 0), res = G.comm.reduce((a, c) => a + c.res, 0); $('#tot').textContent = `약 ${man(res)} 명`; $('#tot3').textContent = `약 ${man(total)} 명`; $('#apart').textContent = `약 ${man(total - res)} 명`; $('#nfix').textContent = G.comm.filter(c => c.why).length; $('#all').textContent = `약 ${man(G.groups.reduce((a, g) => a + g.n, 0) * G.dot)} 명`; $('#tot2').textContent = `약 ${man(total)} 명`;
+  // sums over commanderies joined by +, or * for the whole map: a the 140 register, p all dots, or one people by its id
+  document.querySelectorAll('[data-n]').forEach(n => { const [ids, k] = n.dataset.n.split('.'), gi = G.groups.findIndex(g => g.id === k); n.textContent = `약 ${approx(ids === '*' ? G.groups[gi].n * G.dot : ids.split('+').reduce((t, id) => { const c = G.comm.find(x => x.id === id); return t + (gi < 0 ? c[k] : (c.m.find(x => x[0] === gi) || [0, 0])[1] * G.dot); }, 0))} 명`; });
+  document.querySelectorAll('.tl i[data-g]').forEach(n => { n.style.background = gcol(G.groups.findIndex(g => g.id === n.dataset.g)); });
   document.querySelectorAll('[data-c]').forEach(n => { const [id, k] = n.dataset.c.split('.'); const c = G.comm.find(x => x.id === id); n.textContent = `약 ${approx(k === 'pc' ? c.res / c.n : c[k])} 명`; });
   const hist = $('#hist'); hist.replaceChildren();
   const M = 49150220, row = (lab, n, col, ind) => { const d = el('div'); d.style.cssText = 'display:grid;grid-template-columns:136px 1fr 92px;gap:10px;align-items:center;padding:5px 0;max-width:70ch'; const l = el('span', lab), bw = el('span'); bw.style.cssText = 'height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:block'; const b = el('span'); b.style.cssText = `display:block;height:100%;width:${n / M * 100}%;background:${col}`; bw.append(b); const v = el('b', man(n) + ' 명'); v.style.cssText = `font-variant-numeric:tabular-nums;text-align:right;${ind ? 'font-weight:500;font-size:14px;color:var(--sub)' : ''}`; if (ind) l.style.cssText = 'padding-left:1.1em;font-size:14px;color:var(--sub)'; d.append(l, bw, v); hist.append(d); };
